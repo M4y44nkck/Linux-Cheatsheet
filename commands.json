@@ -1,0 +1,46 @@
+{
+  "files": [
+    { "cmd": "ls -la", "desc": "List all files including hidden ones with details" },
+    { "cmd": "pwd", "desc": "Print current working directory path" },
+    { "cmd": "mkdir -p a/b/c", "desc": "Create nested folders all at once" },
+    { "cmd": "cp -r src/ dest/", "desc": "Copy a folder and all its contents" },
+    { "cmd": "mv old.txt new.txt", "desc": "Rename or move a file or folder" },
+    { "cmd": "rm -rf folder/", "desc": "Force delete a folder and everything inside" },
+    { "cmd": "cat file.txt", "desc": "Print the entire contents of a file" },
+    { "cmd": "head -n 20 file.txt", "desc": "View the first 20 lines of a file" }
+  ],
+  "permissions": [
+    { "cmd": "chmod +x script.sh", "desc": "Make a script executable" },
+    { "cmd": "chmod 755 file", "desc": "Owner can read/write/execute; others read/execute" },
+    { "cmd": "chown user:group file", "desc": "Change file owner and group" },
+    { "cmd": "sudo command", "desc": "Run a command with administrator privileges" }
+  ],
+  "search": [
+    { "cmd": "grep -rn 'text' .", "desc": "Search for text recursively across all files" },
+    { "cmd": "find . -name '*.py'", "desc": "Find all Python files in current directory" },
+    { "cmd": "which python3", "desc": "Show the full path of an installed command" },
+    { "cmd": "history | grep git", "desc": "Search your past terminal commands for 'git'" }
+  ],
+  "system": [
+    { "cmd": "df -h", "desc": "Check available disk space in human-readable format" },
+    { "cmd": "du -sh *", "desc": "Show size of each file and folder in current path" },
+    { "cmd": "free -h", "desc": "Display free and used RAM memory" },
+    { "cmd": "htop", "desc": "Interactive live viewer for running processes and CPU" },
+    { "cmd": "kill -9 <PID>", "desc": "Force stop a frozen process by its Process ID" }
+  ],
+  "network": [
+    { "cmd": "ip a", "desc": "Show all network interfaces and IP addresses" },
+    { "cmd": "ping -c 4 google.com", "desc": "Test network connection with 4 packets" },
+    { "cmd": "curl -I https://url", "desc": "Fetch only the HTTP headers of a website" },
+    { "cmd": "ss -tuln", "desc": "List all active listening ports on the machine" }
+  ],
+  "git": [
+    { "cmd": "git status", "desc": "Check modified, staged, and untracked files" },
+    { "cmd": "git add .", "desc": "Stage all changed files for the next commit" },
+    { "cmd": "git commit -m 'msg'", "desc": "Save staged changes with a commit message" },
+    { "cmd": "git checkout -b branch", "desc": "Create and switch to a new branch" },
+    { "cmd": "git pull origin main", "desc": "Fetch and merge latest changes from remote" },
+    { "cmd": "git log --oneline", "desc": "View compact commit history" },
+    { "cmd": "git diff", "desc": "Show unstaged line-by-line changes" }
+  ]
+}
