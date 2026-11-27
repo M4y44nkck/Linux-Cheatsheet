@@ -1,0 +1,67 @@
+{
+  "File & Directory Management": [
+    {"cmd": "ls -la", "desc": "List all files including hidden ones with permissions and sizes", "example": "ls -la /var/log", "tags": ["files", "list", "hidden"]},
+    {"cmd": "find . -name '*.py'", "desc": "Recursively find files matching a pattern", "example": "find /etc -name '*.conf'", "tags": ["search", "files"]},
+    {"cmd": "mkdir -p a/b/c", "desc": "Create nested directories without errors if they exist", "example": "mkdir -p projects/app/src", "tags": ["folder", "create"]},
+    {"cmd": "cp -r src/ dest/", "desc": "Recursively copy a directory and its contents", "example": "cp -r config/ config_backup/", "tags": ["copy", "backup"]},
+    {"cmd": "rm -rf dir/", "desc": "Forcefully remove a directory and all contents", "example": "rm -rf build/", "tags": ["delete", "remove"]},
+    {"cmd": "ln -s target link", "desc": "Create a symbolic link to a file or folder", "example": "ln -s /usr/bin/python3 python", "tags": ["symlink", "shortcut"]}
+  ],
+  "Text Processing & Search": [
+    {"cmd": "grep -rn 'pattern' .", "desc": "Recursively search for text with line numbers", "example": "grep -rn 'TODO' src/", "tags": ["search", "text"]},
+    {"cmd": "tail -f app.log", "desc": "Stream new lines appended to a file in real time", "example": "tail -f /var/log/syslog", "tags": ["logs", "monitor"]},
+    {"cmd": "head -n 20 file.txt", "desc": "Display the first 20 lines of a file", "example": "head -n 10 data.csv", "tags": ["view", "preview"]},
+    {"cmd": "sed -i 's/old/new/g' file", "desc": "Find and replace text in place inside a file", "example": "sed -i 's/8000/8080/g' config.env", "tags": ["replace", "edit"]},
+    {"cmd": "awk '{print $1, $3}' file", "desc": "Print specific whitespace-separated columns", "example": "ps aux | awk '{print $1, $11}'", "tags": ["columns", "parse"]},
+    {"cmd": "wc -l file.txt", "desc": "Count the number of lines in a file", "example": "cat access.log | wc -l", "tags": ["count", "lines"]}
+  ],
+  "Permissions & Ownership": [
+    {"cmd": "chmod +x script.sh", "desc": "Make a file executable", "example": "chmod +x deploy.sh", "tags": ["execute", "permissions"]},
+    {"cmd": "chmod 755 file", "desc": "Set rwxr-xr-x permissions on a file or folder", "example": "chmod 755 /var/www/html", "tags": ["permissions", "mode"]},
+    {"cmd": "chown -R user:group dir/", "desc": "Recursively change file owner and group", "example": "chown -R www-data:www-data /var/www", "tags": ["owner", "group"]}
+  ],
+  "Process & Service Control": [
+    {"cmd": "ps aux | grep name", "desc": "Find running processes matching a name", "example": "ps aux | grep python", "tags": ["process", "pid"]},
+    {"cmd": "kill -9 <PID>", "desc": "Force terminate a process by its PID", "example": "kill -9 14203", "tags": ["stop", "kill"]},
+    {"cmd": "pkill -f pattern", "desc": "Kill processes matching a full command string", "example": "pkill -f 'python app.py'", "tags": ["kill", "process"]},
+    {"cmd": "nohup cmd > out.log 2>&1 &", "desc": "Run a command in the background immune to hangup signals", "example": "nohup python server.py > server.log 2>&1 &", "tags": ["background", "daemon"]},
+    {"cmd": "systemctl status service", "desc": "Check the status of a systemd service", "example": "systemctl status ssh", "tags": ["service", "systemd"]},
+    {"cmd": "sudo systemctl restart service", "desc": "Restart a systemd service", "example": "sudo systemctl restart nginx", "tags": ["restart", "service"]}
+  ],
+  "System & Hardware Info": [
+    {"cmd": "uname -a", "desc": "Print kernel version, hostname, and architecture", "example": "uname -a", "tags": ["kernel", "os"]},
+    {"cmd": "free -h", "desc": "Display RAM and swap usage in human-readable units", "example": "free -h", "tags": ["memory", "ram"]},
+    {"cmd": "lscpu", "desc": "Display CPU architecture, cores, and clock info", "example": "lscpu", "tags": ["cpu", "hardware"]},
+    {"cmd": "uptime", "desc": "Show how long the system has been running and load averages", "example": "uptime", "tags": ["load", "status"]},
+    {"cmd": "dmesg | tail -n 30", "desc": "View recent kernel and hardware ring-buffer messages", "example": "dmesg | grep -i usb", "tags": ["kernel", "drivers"]}
+  ],
+  "Disk & Storage": [
+    {"cmd": "df -h", "desc": "Show disk space usage across mounted filesystems", "example": "df -h", "tags": ["disk", "space"]},
+    {"cmd": "du -sh *", "desc": "Show total size of each file and folder in current directory", "example": "du -sh /var/log/*", "tags": ["size", "folder"]},
+    {"cmd": "lsblk -f", "desc": "List block devices, partitions, and filesystem types", "example": "lsblk -f", "tags": ["drives", "partitions"]}
+  ],
+  "Networking & Ports": [
+    {"cmd": "ip a", "desc": "Show all network interfaces and IP addresses", "example": "ip a", "tags": ["ip", "interface"]},
+    {"cmd": "ss -tulnp", "desc": "Show listening TCP/UDP ports and owning processes", "example": "ss -tulnp | grep :8000", "tags": ["ports", "socket"]},
+    {"cmd": "curl -I https://example.com", "desc": "Fetch only HTTP response headers from a URL", "example": "curl -I http://localhost:8000", "tags": ["http", "headers"]},
+    {"cmd": "dig +short domain.com", "desc": "Perform a concise DNS lookup for a domain", "example": "dig +short github.com", "tags": ["dns", "lookup"]},
+    {"cmd": "sudo ufw status", "desc": "Check firewall status and active rules", "example": "sudo ufw status verbose", "tags": ["firewall", "security"]}
+  ],
+  "SSH & Remote Transfer": [
+    {"cmd": "ssh user@host", "desc": "Connect to a remote server over SSH", "example": "ssh ubuntu@192.168.1.50", "tags": ["remote", "ssh"]},
+    {"cmd": "ssh-keygen -t ed25519", "desc": "Generate a modern Ed25519 SSH key pair", "example": "ssh-keygen -t ed25519 -C 'dev'", "tags": ["keys", "auth"]},
+    {"cmd": "scp -r local/ user@host:/remote/", "desc": "Copy files or folders securely over SSH", "example": "scp -r dist/ user@server:/var/www/", "tags": ["copy", "transfer"]},
+    {"cmd": "rsync -avz src/ dest/", "desc": "Sync files efficiently with compression and progress", "example": "rsync -avz --progress project/ backup/", "tags": ["sync", "backup"]}
+  ],
+  "Archives & Compression": [
+    {"cmd": "tar -czvf archive.tar.gz dir/", "desc": "Compress a folder into a gzipped tar archive", "example": "tar -czvf release.tar.gz dist/", "tags": ["compress", "tar"]},
+    {"cmd": "tar -xzvf archive.tar.gz", "desc": "Extract a gzipped tar archive", "example": "tar -xzvf release.tar.gz", "tags": ["extract", "tar"]},
+    {"cmd": "zip -r archive.zip dir/", "desc": "Create a ZIP archive recursively", "example": "zip -r backup.zip linux-cheat-sheet/", "tags": ["zip", "compress"]},
+    {"cmd": "unzip archive.zip", "desc": "Extract a ZIP archive", "example": "unzip backup.zip -d output/", "tags": ["unzip", "extract"]}
+  ],
+  "User & Package Management": [
+    {"cmd": "whoami && id", "desc": "Show current username, UID, GID, and group memberships", "example": "whoami && id", "tags": ["user", "groups"]},
+    {"cmd": "sudo usermod -aG group user", "desc": "Add a user to a secondary group", "example": "sudo usermod -aG docker $USER", "tags": ["user", "group"]},
+    {"cmd": "sudo apt update && sudo apt upgrade -y", "desc": "Refresh package lists and upgrade installed packages", "example": "sudo apt update && sudo apt upgrade -y", "tags": ["apt", "update"]}
+  ]
+}
