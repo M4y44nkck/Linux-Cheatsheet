@@ -6,7 +6,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![CLI](https://img.shields.io/badge/Interface-CLI-181717?style=for-the-badge&logo=gnu-bash&logoColor=white)](#usage)
-[![Version](https://img.shields.io/badge/Release-v2.0.1-2ea44f?style=for-the-badge)](#)
+[![Version](https://img.shields.io/badge/Release-v2.0.2-2ea44f?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](#license)
 
 </div>
