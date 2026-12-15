@@ -1,5 +1,6 @@
 import argparse
 import json
+import sys
 from importlib import resources
 from pathlib import Path
 
@@ -7,20 +8,73 @@ CUSTOM_DIR = Path.home() / ".linux_cheatsheet"
 CUSTOM_FILE = CUSTOM_DIR / "custom.json"
 
 
+class CheatsheetDataError(Exception):
+    pass
+
+
+def validate_commands(data: object, source: str) -> dict:
+    if not isinstance(data, dict):
+        raise CheatsheetDataError(f"{source} must contain a JSON object of categories.")
+
+    for category, items in data.items():
+        if not isinstance(category, str) or not category.strip():
+            raise CheatsheetDataError(f"{source} contains an invalid category name.")
+        if not isinstance(items, list):
+            raise CheatsheetDataError(f"{source}: category '{category}' must contain a list.")
+        for index, item in enumerate(items, 1):
+            location = f"{source}: category '{category}', entry {index}"
+            if not isinstance(item, dict):
+                raise CheatsheetDataError(f"{location} must be a JSON object.")
+            for field in ("cmd", "desc"):
+                if not isinstance(item.get(field), str):
+                    raise CheatsheetDataError(f"{location} must have a string '{field}' field.")
+            if "example" in item and not isinstance(item["example"], str):
+                raise CheatsheetDataError(f"{location} must have a string 'example' field.")
+            if "tags" in item and (
+                not isinstance(item["tags"], list)
+                or not all(isinstance(tag, str) for tag in item["tags"])
+            ):
+                raise CheatsheetDataError(f"{location} must have a list of string 'tags'.")
+    return data
+
+
+def read_commands(text: str, source: str) -> dict:
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise CheatsheetDataError(
+            f"{source} contains invalid JSON at line {exc.lineno}, column {exc.colno}."
+        ) from exc
+    return validate_commands(data, source)
+
+
 def load_builtin() -> dict:
-    data_text = resources.files("linux_cheatsheet").joinpath("commands.json").read_text(encoding="utf-8")
-    return json.loads(data_text)
+    source = "built-in commands"
+    try:
+        data_text = resources.files("linux_cheatsheet").joinpath("commands.json").read_text(
+            encoding="utf-8"
+        )
+    except (OSError, UnicodeError) as exc:
+        raise CheatsheetDataError(f"Unable to read {source}: {exc}") from exc
+    return read_commands(data_text, source)
 
 
 def load_custom() -> dict:
-    if not CUSTOM_FILE.exists():
+    try:
+        data_text = CUSTOM_FILE.read_text(encoding="utf-8")
+    except FileNotFoundError:
         return {}
-    return json.loads(CUSTOM_FILE.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError) as exc:
+        raise CheatsheetDataError(f"Unable to read custom commands from {CUSTOM_FILE}: {exc}") from exc
+    return read_commands(data_text, str(CUSTOM_FILE))
 
 
 def save_custom(data: dict) -> None:
-    CUSTOM_DIR.mkdir(parents=True, exist_ok=True)
-    CUSTOM_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    try:
+        CUSTOM_DIR.mkdir(parents=True, exist_ok=True)
+        CUSTOM_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise CheatsheetDataError(f"Unable to save custom commands to {CUSTOM_FILE}: {exc}") from exc
 
 
 def load_all() -> dict:
@@ -153,7 +207,11 @@ def main() -> None:
     p_custom.set_defaults(func=cmd_custom)
 
     args = parser.parse_args()
-    args.func(args)
+    try:
+        args.func(args)
+    except CheatsheetDataError as exc:
+        print(f"lcs: error: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
 
 
 if __name__ == "__main__":

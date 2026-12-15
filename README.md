@@ -6,7 +6,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![CLI](https://img.shields.io/badge/Interface-CLI-181717?style=for-the-badge&logo=gnu-bash&logoColor=white)](#usage)
-[![Version](https://img.shields.io/badge/Release-v2.0.0-2ea44f?style=for-the-badge)](#)
+[![Version](https://img.shields.io/badge/Release-v2.0.1-2ea44f?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](#license)
 
 </div>
@@ -39,8 +39,8 @@ lcs <command>
 ### 1. Editable Install (Local Development)
 
 ```bash
-git clone [https://github.com/](https://github.com/)<M4y44nkck>/linux-cheat-sheet.git
-cd linux-cheat-sheet
+git clone https://github.com/M4y44nkck/Linux-Cheatsheet.git
+cd Linux-Cheatsheet
 pip install -e .
 ```
 
@@ -72,6 +72,8 @@ lcs add
 lcs custom
 lcs custom --delete 1
 ```
+
+Invalid or unreadable built-in/custom command data is reported as an error instead of causing a traceback.
 
 ---
 
